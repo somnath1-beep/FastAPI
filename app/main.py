@@ -21,7 +21,7 @@ app.include_router(auth.router)
 app.include_router(vote.router)
 @app.get('/')
 def welcome():
-    return {"message":"Hello world"}
+    return {"message":"Hello World"}
 
 
 
