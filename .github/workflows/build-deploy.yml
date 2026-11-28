@@ -20,15 +20,13 @@ jobs:
               with:
                 python-version: "3.10"
             - name: Install dependencies
+            # to run list (multiple command) command at once use pipe then give cmd from next line
               run: |
                 python -m venv .venv
                 source .venv/bin/activate
                 python -m pip install --upgrade pip
                 pip install -r requirements.txt
             - name: test with pytest
-              # to run list (multiple command) command at once use pipe then give cmd from next line
-              run: |
-                pip install pytest
-                pytest -v 
+              run: pytest -v 
 
     
