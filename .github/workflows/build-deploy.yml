@@ -2,13 +2,13 @@ name: Build and Deploy
 
 on:
     push:
-        branches: [push, pull_request]
-            # - "main"
-            # - "another-branch"
-    # pull_request:
-    #     branches:
-    #         - "main"
-    #         - "another-branch"
+        branches:
+            - "main"
+            #- "another-branch"
+    pull_request:
+        branches:
+            - "main"
+            #- "another-branch"
 jobs:
     # build:
     #     runs-on: ubuntu-latest
