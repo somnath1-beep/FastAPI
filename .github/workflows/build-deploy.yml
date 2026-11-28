@@ -1,0 +1,45 @@
+name: Build and Deploy
+
+on:
+    push:
+        branches: [push, pull_request]
+            # - "main"
+            # - "another-branch"
+    # pull_request:
+    #     branches:
+    #         - "main"
+    #         - "another-branch"
+jobs:
+    # build:
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - uses: actions/checkout@v3
+    #         - name: Set up Python
+    #         uses: actions/setup-python@v4
+    #         with:
+    #             python-version: '3.11'
+    #         - name: Install dependencies
+    #         run: |
+    #             python -m pip install --upgrade pip
+    #             pip install -r requirements.txt
+    #         - name: Run tests
+    #         run: |
+    #             pytest
+    
+    # deploy:
+    #     needs: build
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - uses: actions/checkout@v3
+    #         - name: Deploy to Server
+    #         run: |
+    #             echo "Deploying application..."
+    #             # Add your deployment commands here
+    job1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: pulling git repo
+              uses: actions/checkout@v3
+            - name: say hi to somnath yadav
+              run: echo "hello somnath"
+    
