@@ -1,32 +1,45 @@
 name: Build and Deploy
 
 on:
-    push:
-        branches:
-            - "main"
-            #- "another-branch"
-    pull_request:
-        branches:
-            - "main"
-            #- "another-branch"
-jobs:
-    job1:
-        runs-on: ubuntu-latest
-        steps:
-            - name: pulling git repo
-              uses: actions/checkout@v3
-            - name: Install python version 3.10
-              uses: actions/checkout@v2
-              with:
-                python-version: "3.10"
-            - name: Install dependencies
-            # to run list (multiple command) command at once use pipe then give cmd from next line
-              run: |
-                python -m venv .venv
-                source .venv/bin/activate
-                python -m pip install --upgrade pip
-                pip install -r requirements.txt
-            - name: test with pytest
-              run: pytest -v 
+  push:
+    branches:
+      - "main"
+  pull_request:
+    branches:
+      - "main"
 
-    
+jobs:
+  job1:
+    environment:
+        name: testing
+    env:
+      DATABASE_HOSTNAME: ${{secrets.DATABASE_HOSTNAME}}
+      DATABASE_USERNAME: ${{secrets.DATABASE_USERNAME}}
+      DATABASE_PASSWORD: ${{secrets.DATABASE_PASSWORD}}
+      DATABASE_PORT: ${{secrets.DATABASE_PORT}}
+      DATABASE_NAME: ${{secrets.DATABASE_NAME}}
+      SECRET_KEY: ${{secrets.SECRET_KEY}}
+      ALGORITHM: ${{secrets.ALGORITHM}}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${{secrets.ACCESS_TOKEN_EXPIRE_MINUTES}}
+      DATABASE_URL: ${{secrets.DATABASE_URL}}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pulling git repo
+        uses: actions/checkout@v4
+
+      - name: Install Python version 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Test with pytest
+        run: |
+          source .venv/bin/activate
+          pytest -v
