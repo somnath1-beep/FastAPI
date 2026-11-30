@@ -60,3 +60,9 @@ jobs:
     steps:
       - name: deploying stuffs
         run: echo "going to deploy"
+  # deploy:
+  #   runs-on: ubuntu-latest
+  #   needs: [build]
+  #   steps:
+  #     - name: Trigger Render Deployment
+  #       run: curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
